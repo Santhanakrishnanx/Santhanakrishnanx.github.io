@@ -371,3 +371,11 @@ h1 em { font-style: italic; color: var(--accent); }
 /* Linked project titles */
 .mini h3 a { color: var(--ink); text-decoration: none; }
 .mini h3 a:hover { color: var(--accent); text-decoration: underline; }
+.mini article { display: flex; flex-direction: column; }
+.mini p { color: var(--ink-2); font-size: .95rem; }
+.mini .mini-label { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 6px 0 6px; }
+.mini .flowline { background: var(--paper); border: 1px solid var(--line-2); border-radius: 6px; padding: 10px 12px; line-height: 1.6; color: var(--ink-2); }
+.mini ul:not(.tags) { padding-left: 18px; color: var(--ink-2); font-size: .94rem; margin-bottom: 14px; }
+.mini ul:not(.tags) li { margin-bottom: 4px; }
+.tags-sm { margin-top: auto; }
+.tags-sm li { font-size: .78rem; padding: 4px 9px; }

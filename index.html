@@ -48,11 +48,9 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="kicker"><span class="dot"></span>M.Tech · Indian Institute of Technology Ropar</p>
-        <h1>GPU performance engineering for <em>real programs</em>, not just kernels.</h1>
-        <p class="lede">I build systems that make CUDA code faster: profiling-guided, LLM-driven optimizers that read Nsight Compute counters, verify every candidate, and optimize the whole program — kernels, host launch path and CPU reference code.</p>
+        <h1>GPU performance engineering for <em>full programs</em>, not just kernels.</h1>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#research">View MEP++ research</a>
-          <a class="btn btn-ghost" href="assets/docs/Santhana-Krishnan-HPC-Resume.pdf" target="_blank" rel="noopener">Download HPC résumé ↓</a>
         </div>
         <ul class="hero-links">
           <li><a href="mailto:santhanakrishnang13@gmail.com">santhanakrishnang13@gmail.com</a></li>
@@ -95,16 +93,16 @@
 
       <div class="cols-3 problem">
         <article>
-          <h3>Why this is hard</h3>
-          <p>CUDA optimization takes expert knowledge and manual effort. LLMs can propose optimizations, but compiling and running every candidate through a full HPC build is expensive.</p>
+          <h3>Objective</h3>
+          <p>Make complete CUDA programs faster automatically, not just one kernel, while proving that every optimized version still produces the same results as the original.</p>
         </article>
         <article>
-          <h3>Where I started</h3>
-          <p>The Minimal Executable Program (MEP) approach extracts hotspot kernels into lightweight executables so candidates can be evaluated cheaply — but its search is unguided, and host-side and CPU-reference code are left untouched.</p>
+          <h3>Current research</h3>
+          <p>The Minimal Executable Program (MEP) framework (PAKDD 2026) cuts hotspot kernels out into small standalone programs, so each LLM-generated candidate can be compiled and timed in seconds instead of rebuilding the whole application. Its search, though, is unguided, and the host launch path and CPU-side reference code are never optimized.</p>
         </article>
         <article>
-          <h3>What I added</h3>
-          <p>Hardware-guided diagnosis, mission-based candidate generation, beam search with correctness checks, and a whole-program stage that optimizes the launch path and the sequential CPU reference.</p>
+          <h3>My contribution</h3>
+          <p>MEP++ turns that search into a guided loop. Static analysis and Nsight Compute diagnose why a kernel is slow; past strategies for similar kernels are pulled from a database; the LLM writes candidates aimed at one diagnosed issue at a time; failures are repaired automatically; beam search keeps only verified, faster versions; SASS is checked to confirm the change really happened. A final stage optimizes the host and CPU code and integrates everything back into the full program.</p>
         </article>
       </div>
 
@@ -357,13 +355,29 @@
       <div class="cols-2 mini">
         <article>
           <h3><a href="https://github.com/msingh9365/trending-topics" target="_blank" rel="noopener">State-wise YouTube Trend &amp; Sentiment Analysis ↗</a></h3>
-          <p class="mono small">PySpark · Sentence-BERT · KeyBERT · VADER · Delta Lake · Docker · Jan – May 2026</p>
-          <p>Scalable NLP pipeline mapping YouTube topics and sentiment to Indian states, with multilingual preprocessing and a Streamlit dashboard.</p>
+          <p class="mono small">Big Data Analytics · Team of 4 · Jan – May 2026</p>
+          <p>Finds what India is watching, state by state: trending YouTube videos are collected per region, grouped into topics, scored for sentiment and engagement, and shown on an interactive dashboard.</p>
+          <p class="mini-label">Pipeline</p>
+          <p class="flowline mono small">YouTube Data API → PySpark ETL → Delta Lake → KeyBERT topics → Sentence-BERT + HDBSCAN clustering → state mapping → VADER sentiment &amp; engagement → Streamlit</p>
+          <p class="mini-label">My part</p>
+          <ul>
+            <li>Built the NLP pipeline: multilingual preprocessing, keyword extraction with KeyBERT and semantic topic grouping with Sentence-BERT embeddings.</li>
+            <li>Added VADER sentiment scoring and integrated the NLP stages with PySpark so they scale to the full dataset.</li>
+          </ul>
+          <ul class="tags tags-sm"><li>PySpark</li><li>Delta Lake</li><li>Sentence-BERT</li><li>KeyBERT</li><li>HDBSCAN</li><li>VADER</li><li>Streamlit</li><li>Docker</li></ul>
         </article>
         <article>
-          <h3><a href="https://github.com/msingh9365/turf-mgmt-sys" target="_blank" rel="noopener">Campus Court — sports facility booking (IIT Ropar) ↗</a></h3>
-          <p class="mono small">Flutter · Dart · Oct – Dec 2025</p>
-          <p>Android front end for real-time slot booking of every sports ground on campus, with team creation and live availability.</p>
+          <h3><a href="https://github.com/msingh9365/turf-mgmt-sys" target="_blank" rel="noopener">Campus Court — sports ground booking for IIT Ropar ↗</a></h3>
+          <p class="mono small">Mobile app · Team project · Oct – Dec 2025</p>
+          <p>A campus-only platform that makes booking sports grounds simple and helps students form teams. Students see live slot availability, book or cancel slots, create teams and invite others to matches, and get notified about events.</p>
+          <p class="mini-label">System</p>
+          <p class="flowline mono small">Flutter Android app → Django REST API → Supabase (PostgreSQL) + Redis · Docker</p>
+          <p class="mini-label">My part</p>
+          <ul>
+            <li>Built the Android front end in Flutter (Dart): real-time slot booking across every ground on campus with live availability.</li>
+            <li>Implemented team creation and booking-management flows on top of the hosted REST APIs, with a focus on state management and a responsive UI.</li>
+          </ul>
+          <ul class="tags tags-sm"><li>Flutter</li><li>Dart</li><li>REST APIs</li><li>Django REST</li><li>Supabase</li></ul>
         </article>
       </div>
     </div>
@@ -406,8 +420,6 @@
       </div>
       <div class="contact-links">
         <a class="btn btn-primary" href="mailto:santhanakrishnang13@gmail.com">Email me</a>
-        <a class="btn btn-light" href="assets/docs/Santhana-Krishnan-HPC-Resume.pdf" target="_blank" rel="noopener">HPC résumé</a>
-        <a class="btn btn-light" href="assets/docs/Santhana-Krishnan-CV.pdf" target="_blank" rel="noopener">Full CV</a>
         <a class="btn btn-light" href="https://github.com/Santhanakrishnanx" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-light" href="https://www.linkedin.com/in/santhana-krishnan-688128274/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
